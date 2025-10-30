@@ -1,0 +1,324 @@
+// ========================================
+// EXAMPLE: Generic Components
+// ========================================
+// File này chỉ để tham khảo, không được import vào main.scss
+// Mục đích: Hướng dẫn đặt tên components theo BEM
+
+// ========================================
+// SECTION COMPONENTS (Generic)
+// ========================================
+
+.section {
+  padding: $spacing-12 0;
+  background-color: $color-white;
+  
+  // Modifiers for different backgrounds
+  &--primary {
+    background-color: $color-primary-light;
+  }
+  
+  &--secondary {
+    background-color: $color-gray-light;
+  }
+  
+  &--dark {
+    background-color: $color-gray;
+    color: $color-white;
+  }
+  
+  // Container
+  &__container {
+    @include container;
+  }
+  
+  // Header section
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-16;
+  }
+  
+  &__title {
+    @include heading-style;
+    margin-bottom: $spacing-4;
+    
+    // Highlight specific words
+    span {
+      &.highlight { color: $color-primary; }
+      &.bold { font-weight: $font-weight-bold; }
+    }
+  }
+  
+  &__subtitle {
+    @include text-style($font-size-lg);
+    margin-bottom: $spacing-6;
+  }
+  
+  &__description {
+    @include text-style;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+// ========================================
+// HERO COMPONENT (Generic)
+// ========================================
+
+.hero {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  
+  @include respond-to(md) {
+    min-height: 600px;
+  }
+  
+  &__background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+  
+  &__content {
+    position: relative;
+    z-index: 1;
+    color: $color-white;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  &__title {
+    @include heading-style($font-size-4xl);
+    color: $color-white;
+    margin-bottom: $spacing-4;
+    
+    @include respond-to(md) {
+      font-size: $font-size-6xl;
+    }
+  }
+  
+  &__description {
+    @include text-style($font-size-lg);
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: $spacing-8;
+  }
+  
+  &__cta {
+    @include button-primary;
+  }
+}
+
+// ========================================
+// CARD COMPONENT (Generic & Reusable)
+// ========================================
+
+.card {
+  background: $color-white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-6;
+  box-shadow: $shadow-md;
+  transition: all $transition-normal;
+  
+  &:hover {
+    box-shadow: $shadow-lg;
+    transform: translateY(-4px);
+  }
+  
+  // Card variants
+  &--compact {
+    padding: $spacing-4;
+  }
+  
+  &--feature {
+    text-align: center;
+  }
+  
+  &--testimonial {
+    background: $color-primary-light;
+  }
+  
+  &--product {
+    overflow: hidden;
+  }
+  
+  // Card elements
+  &__header {
+    margin-bottom: $spacing-4;
+  }
+  
+  &__image {
+    width: 100%;
+    border-radius: $border-radius;
+    margin-bottom: $spacing-4;
+  }
+  
+  &__title {
+    @include heading-style($font-size-xl);
+    margin-bottom: $spacing-2;
+  }
+  
+  &__meta {
+    @include text-style($font-size-sm, $font-weight-normal, $color-gray);
+  }
+  
+  &__content {
+    @include text-style;
+    margin-bottom: $spacing-4;
+  }
+  
+  &__footer {
+    margin-top: $spacing-4;
+    padding-top: $spacing-4;
+    border-top: 1px solid $color-gray-light;
+  }
+  
+  &__link {
+    color: $color-primary;
+    text-decoration: none;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ========================================
+// GRID COMPONENT (Generic Layout)
+// ========================================
+
+.grid {
+  display: grid;
+  gap: $spacing-6;
+  
+  // Grid columns variants
+  &--2 { @include grid(2); }
+  &--3 { @include grid(3); }
+  &--4 { @include grid(4); }
+  
+  // Responsive grid (1 col mobile, 2 tablet, 3 desktop)
+  &--responsive {
+    @include grid-responsive(1, 2, 3);
+  }
+  
+  // Grid spacing variants
+  &--tight { gap: $spacing-3; }
+  &--loose { gap: $spacing-10; }
+  
+  // Grid items
+  &__item {
+    // Empty base class, use with .card or custom content
+  }
+}
+
+// ========================================
+// BUTTON COMPONENT (Already in _components.scss)
+// ========================================
+
+// ✅ Already generic: .btn, .btn--primary, .btn--secondary
+// No need to change
+
+// ========================================
+// ICON COMPONENT (Generic)
+// ========================================
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  // Size variants
+  &--xs { @include icon-size(16px); }
+  &--sm { @include icon-size(20px); }
+  &--md { @include icon-size(24px); }
+  &--lg { @include icon-size(32px); }
+  &--xl { @include icon-size(48px); }
+  
+  // Color variants
+  &--primary { color: $color-primary; }
+  &--secondary { color: $color-secondary; }
+  &--white { color: $color-white; }
+}
+
+// ========================================
+// COMPARISON: Old vs New
+// ========================================
+
+// OLD (Project-specific) ❌
+/*
+.hero { }
+.cherish { }
+.earth-friendly { }
+.action-item { }
+*/
+
+// NEW (Generic & Reusable) ✅
+/*
+.hero { }
+.section { }
+.section__title { }
+.card { }
+.card--feature { }
+.card__image { }
+.grid--responsive { }
+*/
+
+// ========================================
+// USAGE EXAMPLES
+// ========================================
+
+/*
+<!-- HTML Usage Example -->
+
+<section class="section section--primary">
+  <div class="section__container">
+    <div class="section__header">
+      <h2 class="section__title">
+        Our <span class="highlight">Features</span>
+      </h2>
+      <p class="section__description">
+        Discover what makes us special
+      </p>
+    </div>
+    
+    <div class="grid grid--responsive">
+      <article class="card card--feature">
+        <div class="card__header">
+          <img src="..." alt="" class="card__image">
+        </div>
+        <h3 class="card__title">Feature 1</h3>
+        <div class="card__content">
+          <p>Description here...</p>
+        </div>
+        <div class="card__footer">
+          <a href="#" class="card__link">Learn more</a>
+        </div>
+      </article>
+      
+      <article class="card card--feature">
+        <div class="card__header">
+          <img src="..." alt="" class="card__image">
+        </div>
+        <h3 class="card__title">Feature 2</h3>
+        <div class="card__content">
+          <p>Description here...</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+*/
+
